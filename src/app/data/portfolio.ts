@@ -276,3 +276,11 @@ export const focusAreas = [
   { icon: 'solar:settings-minimalistic-bold-duotone', title: 'Firmware & boot', desc: 'BIOS/UEFI settings and bootable media' },
   { icon: 'solar:layers-bold-duotone', title: 'Virtualization', desc: 'VirtualBox, Hyper-V and VM resources' },
 ]
+
+// Social links shown in the footer. Leave href empty to hide an account.
+export const socials = [
+  { label: 'GitHub', icon: 'tabler:brand-github', href: 'https://github.com/leonelbulawan1' },
+  { label: 'Facebook', icon: 'tabler:brand-facebook', href: '' },
+  { label: 'Instagram', icon: 'tabler:brand-instagram', href: '' },
+  { label: 'LinkedIn', icon: 'tabler:brand-linkedin', href: '' },
+]

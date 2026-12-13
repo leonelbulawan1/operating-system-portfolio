@@ -5,22 +5,16 @@ import { getImgPath } from '@/app/utils/paths'
 
 const Logo = () => {
   return (
-    <Link href='/' className='flex items-center gap-3 min-w-0' aria-label='Leonel Bulawan, home'>
-      <span className='shrink-0 flex items-center justify-center w-11 h-11 rounded-lg dark:bg-white'>
+    <Link href='/' className='flex items-center shrink-0' aria-label='Leonel Bulawan, home'>
+      <span className='shrink-0 flex items-center justify-center w-12 h-12 rounded-lg dark:bg-white'>
         <Image
           src={getImgPath('/images/logo/lb-logo.png')}
           alt='LB logo'
           width={256}
           height={215}
           priority
-          className='w-10 h-auto dark:w-8'
+          className='w-11 h-auto dark:w-9'
         />
-      </span>
-      <span className='leading-tight'>
-        <span className='block text-lg font-bold text-darkblue dark:text-white'>Leonel Bulawan</span>
-        <span className='block text-xs font-medium text-lightgrey dark:text-white/60'>
-          Operating Systems Portfolio
-        </span>
       </span>
     </Link>
   )

@@ -1,38 +1,32 @@
 'use client'
 import '@/app/utils/icons'
-import Link from 'next/link'
-import Logo from '../Header/Logo'
-import { navLinks, student } from '@/app/data/portfolio'
+import { Icon } from '@iconify/react'
+import { socials } from '@/app/data/portfolio'
 
 const Footer = () => {
+  const links = socials.filter((s) => s.href)
+
   return (
     <footer className='border-t border-darkblue/10 dark:border-white/10'>
-      <div className='container py-10 md:py-12 flex flex-col md:flex-row md:items-center justify-between gap-8'>
-        <div className='flex flex-col gap-3'>
-          <Logo />
-          <p className='text-sm'>
-            {student.course} · {student.school} – {student.campus}
-          </p>
-        </div>
-        <nav>
-          <ul className='flex flex-wrap gap-x-6 gap-y-3'>
-            {navLinks.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className='text-[15px] text-darkblue/70 dark:text-white/70 hover:text-primary dark:hover:text-primary'>
-                  {item.label}
-                </Link>
+      <div className='container py-6 flex items-center justify-between gap-4'>
+        <p className='text-sm'>Built by Leonel Bulawan</p>
+        {links.length > 0 && (
+          <ul className='flex items-center gap-3'>
+            {links.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  aria-label={s.label}
+                  title={s.label}
+                  className='flex items-center justify-center w-10 h-10 rounded-lg bg-darkblue/5 dark:bg-white/10 text-darkblue dark:text-white hover:bg-primary hover:text-white dark:hover:bg-primary duration-300'>
+                  <Icon icon={s.icon} width={20} height={20} />
+                </a>
               </li>
             ))}
           </ul>
-        </nav>
-      </div>
-      <div className='container pb-8'>
-        <p className='text-xs text-center md:text-start'>
-          © {new Date().getFullYear()} {student.name}. Built on the Pixelize template by GetNextJs
-          Templates.
-        </p>
+        )}
       </div>
     </footer>
   )
