@@ -39,14 +39,14 @@ export default function Home() {
       {/* Hero */}
       <section className='relative overflow-hidden pt-28 md:pt-32'>
         <div className='container relative z-20'>
-          <div className='grid lg:grid-cols-12 items-center gap-12 lg:gap-16'>
-            <div className='lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start gap-6'>
-              <h1 className='max-w-xl'>Understanding the system beneath every program.</h1>
-              <p className='text-lg max-w-xl leading-8'>
+          <div className='grid lg:grid-cols-12 items-center gap-12 lg:gap-10'>
+            <div className='lg:col-span-8 flex flex-col items-center lg:items-start text-center lg:text-start gap-6'>
+              <h1 className='max-w-3xl'>Understanding the system beneath every program.</h1>
+              <p className='text-lg max-w-[750px] leading-8'>
                 I&apos;m <span className='font-semibold text-darkblue dark:text-white'>{student.name}</span>, a
-                fourth-year Computer Science student. This portfolio documents my work in{' '}
-                {student.course}, from how an operating system manages hardware to configuring
-                firmware, preparing installation media and running virtual machines.
+                fourth-year Computer Science student at {student.school}. This portfolio presents my
+                coursework in {student.course}, spanning system fundamentals, server and network
+                services, firmware configuration and virtualization.
               </p>
               <div className='flex flex-wrap justify-center gap-4 pt-2'>
                 <Link
@@ -62,7 +62,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className='lg:col-span-5 order-first lg:order-none flex justify-center lg:justify-end'>
+            <div className='lg:col-span-4 order-first lg:order-none flex justify-center lg:justify-end'>
               <div className='relative w-full max-w-[270px] sm:max-w-[330px] lg:max-w-[400px]'>
                 <Image
                   src={getImgPath('/images/portfolio/leonel-portrait.webp')}
