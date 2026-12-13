@@ -74,3 +74,13 @@
 .dark {
   --color-primary: #4f8cf5;
 }
+
+/* Home portrait: cut-out photo, softly faded where the original image was cropped */
+.portrait {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%),
+    linear-gradient(to left, transparent 0, #000 9%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%),
+    linear-gradient(to left, transparent 0, #000 9%);
+  mask-composite: intersect;
+}

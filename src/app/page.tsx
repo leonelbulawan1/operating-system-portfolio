@@ -41,9 +41,6 @@ export default function Home() {
         <div className='container relative z-20'>
           <div className='grid lg:grid-cols-12 items-center gap-12 lg:gap-16'>
             <div className='lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-start gap-6'>
-              <span className='px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium'>
-                {student.section} · {student.school}
-              </span>
               <h1 className='max-w-xl'>Understanding the system beneath every program.</h1>
               <p className='text-lg max-w-xl leading-8'>
                 I&apos;m <span className='font-semibold text-darkblue dark:text-white'>{student.name}</span>, a
@@ -66,25 +63,15 @@ export default function Home() {
             </div>
 
             <div className='lg:col-span-5 order-first lg:order-none flex justify-center lg:justify-end'>
-              <div className='relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[390px]'>
-                <div className='relative overflow-hidden rounded-3xl bg-gradient-to-b from-primary to-brand aspect-[10/12]'>
-                  <div className='absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/10' />
-                  <div className='absolute top-24 -left-12 w-32 h-32 rounded-full bg-brandlight/25' />
-                  <Image
-                    src={getImgPath('/images/portfolio/leonel-portrait.webp')}
-                    alt={`Portrait of ${student.name}`}
-                    width={770}
-                    height={1200}
-                    priority
-                    className='absolute inset-x-0 top-6 w-full h-auto'
-                  />
-                </div>
-                <div className='absolute left-1/2 -translate-x-1/2 -bottom-5 flex items-center gap-2.5 whitespace-nowrap rounded-xl bg-white dark:bg-lightdarkblue px-4 py-2.5 shadow-xl'>
-                  <Icon icon='solar:square-academic-cap-bold' width={22} height={22} className='text-primary' />
-                  <span className='text-sm font-semibold text-darkblue dark:text-white'>
-                    {student.course}
-                  </span>
-                </div>
+              <div className='relative w-full max-w-[270px] sm:max-w-[330px] lg:max-w-[400px]'>
+                <Image
+                  src={getImgPath('/images/portfolio/leonel-portrait.webp')}
+                  alt={`Portrait of ${student.name}`}
+                  width={770}
+                  height={1200}
+                  priority
+                  className='portrait w-full h-auto'
+                />
               </div>
             </div>
           </div>
