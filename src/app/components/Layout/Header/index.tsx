@@ -72,7 +72,7 @@ const Header: React.FC = () => {
           navbarOpen ? 'translate-x-0' : 'translate-x-full'
         } z-50`}>
         <div className='flex items-center justify-between p-4'>
-          <Logo />
+          <span className='text-xl font-semibold text-darkblue dark:text-white'>Menu</span>
           <button
             onClick={() => setNavbarOpen(false)}
             aria-label='Close menu'
