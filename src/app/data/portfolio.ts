@@ -151,9 +151,9 @@ export const assignments: Assignment[] = [
 export type Lab = {
   number: number
   title: string
+  short: string
   summary: string
-  cover: string
-  gallery: string[]
+  photos: { src: string; caption: string }[]
   members: string[]
   objectives: string[]
   tools: string[]
@@ -167,10 +167,14 @@ export const labs: Lab[] = [
   {
     number: 1,
     title: 'BIOS Exploration and Configuration',
+    short: 'BIOS Configuration',
     summary:
       'Explored the firmware setup of a lab computer — its Main, Boot, Security and Advanced menus — changing key settings and recording how each one affected the system.',
-    cover: '/images/portfolio/lab1-bios.webp',
-    gallery: ['/images/portfolio/lab1-boot.webp', '/images/portfolio/lab1-windows.webp'],
+    photos: [
+      { src: '/images/portfolio/lab1-bios.webp', caption: 'Boot settings in the GIGABYTE BIOS setup utility' },
+      { src: '/images/portfolio/lab1-boot.webp', caption: 'Restarting the computer after saving the BIOS changes' },
+      { src: '/images/portfolio/lab1-windows.webp', caption: 'Windows sign-in screen after the restart' },
+    ],
     members: group,
     objectives: [
       'Changed the system date and time and observed the effect in Windows',
@@ -184,10 +188,13 @@ export const labs: Lab[] = [
   {
     number: 2,
     title: 'Creating a Bootable Device Using Rufus',
+    short: 'Bootable USB',
     summary:
       'Prepared a bootable Windows USB drive with Rufus, matched it to the laptop’s GPT/UEFI setup, and verified it by booting into Windows Setup.',
-    cover: '/images/portfolio/lab2-rufus.webp',
-    gallery: ['/images/portfolio/lab2-rufus.webp', '/images/portfolio/lab2-uefi.webp'],
+    photos: [
+      { src: '/images/portfolio/lab2-rufus.webp', caption: 'Rufus configured for GPT and UEFI (non-CSM)' },
+      { src: '/images/portfolio/lab2-uefi.webp', caption: 'ASUS UEFI utility used to set the boot priority' },
+    ],
     members: group,
     objectives: [
       'Identified the laptop’s partition scheme (GPT)',
@@ -206,10 +213,14 @@ export const labs: Lab[] = [
   {
     number: 3,
     title: 'Installing Multiple Operating Systems Using Oracle VM VirtualBox',
+    short: 'VirtualBox',
     summary:
       'Built separate virtual machines for Ubuntu Desktop, Lubuntu and Tiny Core Linux in Oracle VM VirtualBox, sizing memory, processors and storage for each.',
-    cover: '/images/portfolio/lab3-ubuntu.webp',
-    gallery: ['/images/portfolio/lab3-vbox.webp', '/images/portfolio/lab3-accessibility.webp'],
+    photos: [
+      { src: '/images/portfolio/lab3-ubuntu.webp', caption: 'Ubuntu Desktop installer running in VirtualBox' },
+      { src: '/images/portfolio/lab3-vbox.webp', caption: 'Virtual machine settings for Ubuntu Desktop' },
+      { src: '/images/portfolio/lab3-accessibility.webp', caption: 'Accessibility step of the Ubuntu setup' },
+    ],
     members: ['Bulawan, Leonel C.'],
     objectives: [
       'Installed and configured Oracle VM VirtualBox',

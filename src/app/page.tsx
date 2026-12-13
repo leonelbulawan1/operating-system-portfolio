@@ -85,7 +85,7 @@ export default function Home() {
       <section id='overview' className='scroll-mt-20 bg-secondary dark:bg-darklight'>
         <div className='container'>
           <div className='max-w-2xl mx-auto text-center mb-10 md:mb-12'>
-            <h2 className='mb-3'>Portfolio overview</h2>
+            <h2 className='mb-3'>Overview</h2>
             <p className='text-lg'>Coursework completed for {student.course}, organized by type.</p>
           </div>
           <div className='grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6'>
