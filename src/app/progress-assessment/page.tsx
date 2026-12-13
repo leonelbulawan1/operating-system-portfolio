@@ -1,10 +1,9 @@
 'use client'
 import '@/app/utils/icons'
+import Link from 'next/link'
 import { Icon } from '@iconify/react'
 import PageBanner from '../components/Portfolio/PageBanner'
-import DocActions from '../components/Portfolio/DocActions'
-import Reflection from '../components/Portfolio/Reflection'
-import { modules, moduleReflections } from '../data/portfolio'
+import { modules } from '../data/portfolio'
 
 export default function ProgressAssessmentPage() {
   return (
@@ -15,38 +14,33 @@ export default function ProgressAssessmentPage() {
       />
       <section>
         <div className='container'>
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 items-start'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6'>
             {modules.map((m) => (
-              <article
+              <Link
                 key={m.number}
-                id={`module-${m.number}`}
-                className='scroll-mt-28 p-6 md:p-7 rounded-xl bg-white dark:bg-lightdarkblue border border-darkblue/10 dark:border-white/10 flex flex-col gap-5'>
-                <div className='flex items-center gap-4'>
-                  <span className='w-14 h-14 shrink-0 rounded-xl bg-primary text-white flex flex-col items-center justify-center leading-none'>
-                    <span className='text-[10px] uppercase'>Module</span>
-                    <span className='text-xl font-bold'>{m.number}</span>
+                href={`/progress-assessment/module-${m.number}/`}
+                className='group p-6 rounded-xl bg-white dark:bg-lightdarkblue border border-darkblue/10 dark:border-white/10 hover:border-primary hover:-translate-y-0.5 duration-300 flex flex-col gap-4'>
+                <div className='flex items-center justify-between'>
+                  <span className='w-12 h-12 rounded-xl bg-primary/10 text-primary flex flex-col items-center justify-center leading-none group-hover:bg-primary group-hover:text-white duration-300'>
+                    <span className='text-[9px] uppercase'>Module</span>
+                    <span className='text-lg font-bold'>{m.number}</span>
                   </span>
-                  <div>
-                    <h5>{m.title}</h5>
-                    <p className='text-sm'>{m.topic}</p>
-                  </div>
+                  <Icon
+                    icon='solar:arrow-right-up-linear'
+                    width={22}
+                    height={22}
+                    className='text-lightgrey group-hover:text-primary duration-300'
+                  />
                 </div>
                 <div>
-                  <p className='text-sm font-semibold text-darkblue dark:text-white mb-3'>Key questions</p>
-                  <ul className='flex flex-col gap-2'>
-                    {m.questions.map((q) => (
-                      <li key={q} className='flex gap-2 items-start'>
-                        <Icon icon='solar:check-circle-bold' width={18} height={18} className='text-primary mt-0.5 shrink-0' />
-                        <p className='text-[15px]'>{q}</p>
-                      </li>
-                    ))}
-                  </ul>
+                  <h5 className='mb-1 group-hover:text-primary duration-300'>{m.title}</h5>
+                  <p className='text-sm'>{m.topic}</p>
                 </div>
-                <Reflection paragraphs={moduleReflections[m.number]} collapsible />
-                <div className='mt-auto pt-2'>
-                  <DocActions file={m.file} title={`Module ${m.number} – ${m.title}`} />
-                </div>
-              </article>
+                <p className='mt-auto pt-3 border-t border-darkblue/10 dark:border-white/10 text-sm flex items-center gap-1.5'>
+                  <Icon icon='solar:checklist-minimalistic-linear' width={16} height={16} className='text-primary' />
+                  {m.questions.length} key questions · Reflection
+                </p>
+              </Link>
             ))}
           </div>
         </div>

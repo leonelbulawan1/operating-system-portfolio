@@ -68,7 +68,7 @@ const Header: React.FC = () => {
         />
       )}
       <div
-        className={`lg:hidden fixed top-0 right-0 h-full w-full bg-white dark:bg-darklight shadow-lg transform transition-transform duration-300 max-w-xs ${
+        className={`lg:hidden fixed top-0 right-0 h-full w-full overflow-y-auto bg-white dark:bg-darklight shadow-lg transform transition-transform duration-300 max-w-xs ${
           navbarOpen ? 'translate-x-0' : 'translate-x-full'
         } z-50`}>
         <div className='flex items-center justify-between p-4'>

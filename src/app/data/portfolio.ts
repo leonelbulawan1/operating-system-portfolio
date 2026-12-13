@@ -10,12 +10,6 @@ export const student = {
   program: 'Computer Science',
 }
 
-export const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Progress Assessment', href: '/progress-assessment/' },
-  { label: 'Assignments', href: '/assignments/' },
-  { label: 'Laboratory Activities', href: '/laboratory-activities/' },
-]
 
 export type Module = {
   number: number
@@ -294,4 +288,33 @@ export const socials = [
   { label: 'Facebook', icon: 'tabler:brand-facebook', href: 'https://www.facebook.com/bulawan.leo' },
   { label: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/leonelbulawan__/' },
   { label: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/in/leonel-bulawan-97529a438/' },
+]
+
+export type NavItem = {
+  label: string
+  href: string
+  submenu?: { label: string; desc: string; href: string }[]
+}
+
+export const navLinks: NavItem[] = [
+  { label: 'Home', href: '/' },
+  {
+    label: 'Progress Assessment',
+    href: '/progress-assessment/',
+    submenu: modules.map((m) => ({
+      label: `Module ${m.number}`,
+      desc: m.title,
+      href: `/progress-assessment/module-${m.number}/`,
+    })),
+  },
+  { label: 'Assignments', href: '/assignments/' },
+  {
+    label: 'Laboratory Activities',
+    href: '/laboratory-activities/',
+    submenu: labs.map((l) => ({
+      label: `Laboratory Activity ${l.number}`,
+      desc: l.title,
+      href: `/laboratory-activities/lab-${l.number}/`,
+    })),
+  },
 ]
