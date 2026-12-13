@@ -7,8 +7,7 @@ import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import { Icon } from '@iconify/react'
 import { getImgPath } from './utils/paths'
-import { heroSlides, student, modules, assignments, labs, finalProject } from './data/portfolio'
-import DocActions from './components/Portfolio/DocActions'
+import { heroSlides, student, modules, assignments, labs } from './data/portfolio'
 import SectionCards from './components/Portfolio/SectionCards'
 
 const stats = [
@@ -108,33 +107,6 @@ export default function Home() {
 
       <SectionCards />
 
-      {/* Final project */}
-      <section id='final-project' className='scroll-mt-16'>
-        <div className='container'>
-          <div className='rounded-2xl bg-darkmode dark:bg-lightdarkblue overflow-hidden grid md:grid-cols-12 items-center'>
-            <div className='md:col-span-4 p-8 md:p-10 flex justify-center'>
-              <Image
-                src={getImgPath(finalProject.cover)}
-                alt='Final project cover'
-                width={300}
-                height={424}
-                className='rounded-lg shadow-2xl w-56 md:w-full max-w-[280px] -rotate-2'
-              />
-            </div>
-            <div className='md:col-span-8 p-8 md:p-12 md:pl-4 flex flex-col gap-5'>
-              <span className='w-fit px-4 py-1.5 rounded-full bg-primary text-white text-sm font-medium'>
-                Final project
-              </span>
-              <h2 className='text-3xl md:text-4xl !text-white'>{finalProject.title}</h2>
-              <p className='text-lg !text-white/75'>{finalProject.desc}</p>
-              <p className='text-sm !text-white/60'>
-                The reflections are also shown under each module and laboratory activity on this site.
-              </p>
-              <DocActions file={finalProject.file} title={finalProject.title} />
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Featured lab */}
       <section className='bg-secondary dark:bg-darklight'>

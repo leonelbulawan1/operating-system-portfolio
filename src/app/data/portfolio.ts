@@ -238,7 +238,7 @@ export const heroSlides = [
   { src: '/images/portfolio/lab3-vbox.webp', caption: 'Lab 3 — VM configuration' },
 ]
 
-// Reflections from my CS 412 Final Project (reflection portfolio).
+// My reflections (text only, from the CS 412 Final Project).
 // Keyed by module / lab number.
 export const moduleReflections: Record<number, string[]> = {
   1: [
@@ -281,11 +281,4 @@ export const labReflections: Record<number, string[]> = {
   3: [
     "In this laboratory activity, I learned how to use Oracle VM VirtualBox to create virtual machines and prepare different operating systems for installation. At first, I was still getting familiar with the software, but as we followed the steps, I became more comfortable using it. We prepared the ISO files for Ubuntu Desktop, Lubuntu, and Tiny Core Linux. After that, we created separate virtual machines and set the amount of RAM, CPU, and storage needed for each one. I also learned that these settings should be chosen carefully because they affect how well the virtual machines work. During the Ubuntu setup, we encountered a memory warning, so we had to adjust the RAM to avoid problems while running the virtual machine. We also went through the first steps of the Ubuntu installation, including choosing the language, keyboard layout, and creating an account.",
   ],
-}
-
-export const finalProject = {
-  title: 'CS 412 Final Project — Reflection Portfolio',
-  desc: 'My reflections on every progress assessment and laboratory activity: what I learned, what was difficult, and how I worked through it.',
-  cover: '/images/portfolio/final-project-cover.webp',
-  file: '/files/CS412-Final-Project-Portfolio.pdf',
 }
