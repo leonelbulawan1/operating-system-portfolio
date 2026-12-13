@@ -80,15 +80,6 @@ const HeaderLink: React.FC<{ item: NavItem; mobile?: boolean; onClick?: () => vo
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href={item.href}
-                onClick={onClick}
-                className='flex items-center gap-1 py-2 px-2 text-sm font-medium text-primary'>
-                View all
-                <Icon icon='solar:arrow-right-linear' width={16} height={16} />
-              </Link>
-            </li>
           </ul>
         )}
       </div>
