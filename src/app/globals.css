@@ -3,7 +3,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-primary: #2f73f2;
+  --color-primary: #1d5fd6;
+  --color-brand: #0142a1;
+  --color-brandlight: #95d3fa;
   --color-secondary: #f5f9ff;
   --color-lightgrey: #547593;
   --color-darkmode: #081738;
@@ -67,3 +69,8 @@
 }
 
 .slick-dots li button:before { color: var(--color-primary) !important; }
+
+/* Lighter brand blue in dark mode so links and outlines stay readable */
+.dark {
+  --color-primary: #4f8cf5;
+}

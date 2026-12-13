@@ -67,9 +67,9 @@ export default function Home() {
 
             <div className='lg:col-span-5 order-first lg:order-none flex justify-center lg:justify-end'>
               <div className='relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[390px]'>
-                <div className='relative overflow-hidden rounded-3xl bg-gradient-to-b from-primary to-[#1a4fc2] aspect-[10/12]'>
+                <div className='relative overflow-hidden rounded-3xl bg-gradient-to-b from-primary to-brand aspect-[10/12]'>
                   <div className='absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/10' />
-                  <div className='absolute top-24 -left-12 w-32 h-32 rounded-full bg-white/10' />
+                  <div className='absolute top-24 -left-12 w-32 h-32 rounded-full bg-brandlight/25' />
                   <Image
                     src={getImgPath('/images/portfolio/leonel-portrait.webp')}
                     alt={`Portrait of ${student.name}`}
