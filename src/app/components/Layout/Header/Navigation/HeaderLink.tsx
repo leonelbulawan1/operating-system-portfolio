@@ -52,23 +52,19 @@ const HeaderLink: React.FC<{ item: NavItem; mobile?: boolean; onClick?: () => vo
     }
     return (
       <div className='w-full'>
-        <div className={`flex items-center rounded-lg ${active ? 'bg-primary/10' : ''}`}>
-          <Link href={item.href} onClick={onClick} className={base}>
-            {item.label}
-          </Link>
-          <button
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-label={`Show ${item.label} items`}
-            className='p-3 text-darkblue dark:text-white hover:text-primary hover:cursor-pointer'>
-            <Icon
-              icon='solar:alt-arrow-down-linear'
-              width={20}
-              height={20}
-              className={`duration-300 ${open ? 'rotate-180' : ''}`}
-            />
-          </button>
-        </div>
+        <button
+          type='button'
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          className={`w-full flex items-center justify-between rounded-lg hover:cursor-pointer ${active ? 'bg-primary/10' : ''}`}>
+          <span className={`${base} text-left`}>{item.label}</span>
+          <Icon
+            icon='solar:alt-arrow-down-linear'
+            width={20}
+            height={20}
+            className={`mr-3 duration-300 ${open ? 'rotate-180 text-primary' : 'text-darkblue dark:text-white'}`}
+          />
+        </button>
         {open && (
           <ul className='mt-1 mb-2 ml-2 pl-3 border-l-2 border-primary/20 flex flex-col'>
             {item.submenu.map((s) => (
@@ -84,6 +80,15 @@ const HeaderLink: React.FC<{ item: NavItem; mobile?: boolean; onClick?: () => vo
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href={item.href}
+                onClick={onClick}
+                className='flex items-center gap-1 py-2 px-2 text-sm font-medium text-primary'>
+                View all
+                <Icon icon='solar:arrow-right-linear' width={16} height={16} />
+              </Link>
+            </li>
           </ul>
         )}
       </div>
@@ -110,7 +115,7 @@ const HeaderLink: React.FC<{ item: NavItem; mobile?: boolean; onClick?: () => vo
   return (
     <li
       ref={ref}
-      className='relative flex items-center gap-1'
+      className='relative flex items-center'
       onMouseEnter={() => {
         if (closeTimer.current) clearTimeout(closeTimer.current)
         setOpen(true)
@@ -118,15 +123,14 @@ const HeaderLink: React.FC<{ item: NavItem; mobile?: boolean; onClick?: () => vo
       onMouseLeave={() => {
         closeTimer.current = setTimeout(() => setOpen(false), 150)
       }}>
-      <Link href={item.href} className={linkClass} onClick={() => setOpen(false)}>
-        {item.label}
-      </Link>
       <button
-        onClick={() => setOpen(!open)}
+        type='button'
         aria-expanded={open}
         aria-haspopup='true'
-        aria-label={`Show ${item.label} items`}
-        className={`p-1 rounded-md hover:cursor-pointer ${active ? 'text-primary' : 'text-darkblue dark:text-white hover:text-primary'}`}>
+        onClick={() => setOpen(true)}
+        onFocus={() => setOpen(true)}
+        className={`${linkClass} flex items-center gap-1 hover:cursor-default`}>
+        {item.label}
         <Icon
           icon='solar:alt-arrow-down-linear'
           width={18}
@@ -161,6 +165,15 @@ const HeaderLink: React.FC<{ item: NavItem; mobile?: boolean; onClick?: () => vo
                 </li>
               )
             })}
+            <li className='mt-1 pt-1 border-t border-darkblue/10 dark:border-white/10'>
+              <Link
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className='flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-primary hover:bg-primary/5 dark:hover:bg-white/5'>
+                View all
+                <Icon icon='solar:arrow-right-linear' width={16} height={16} />
+              </Link>
+            </li>
           </ul>
         </div>
       )}
