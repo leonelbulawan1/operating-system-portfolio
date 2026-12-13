@@ -280,7 +280,7 @@ export const focusAreas = [
 // Social links shown in the footer. Leave href empty to hide an account.
 export const socials = [
   { label: 'GitHub', icon: 'tabler:brand-github', href: 'https://github.com/leonelbulawan1' },
-  { label: 'Facebook', icon: 'tabler:brand-facebook', href: '' },
-  { label: 'Instagram', icon: 'tabler:brand-instagram', href: '' },
-  { label: 'LinkedIn', icon: 'tabler:brand-linkedin', href: '' },
+  { label: 'Facebook', icon: 'tabler:brand-facebook', href: 'https://www.facebook.com/bulawan.leo' },
+  { label: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/leonelbulawan__/' },
+  { label: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/in/leonel-bulawan-97529a438/' },
 ]
