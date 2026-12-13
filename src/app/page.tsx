@@ -2,12 +2,9 @@
 import '@/app/utils/icons'
 import Image from 'next/image'
 import Link from 'next/link'
-import Slider from 'react-slick'
-import 'slick-carousel/slick/slick.css'
-import 'slick-carousel/slick/slick-theme.css'
 import { Icon } from '@iconify/react'
 import { getImgPath } from './utils/paths'
-import { heroSlides, student, modules, assignments, labs } from './data/portfolio'
+import { student, modules, assignments, labs } from './data/portfolio'
 import SectionCards from './components/Portfolio/SectionCards'
 
 const stats = [
@@ -18,17 +15,6 @@ const stats = [
 ]
 
 export default function Home() {
-  const settings = {
-    dots: true,
-    arrows: false,
-    infinite: true,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    speed: 500,
-    cssEase: 'linear',
-  }
-
   return (
     <main>
       {/* Hero */}
@@ -61,23 +47,34 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className='lg:col-span-6 col-span-1 lg:w-full sm:w-[85%] w-full'>
-                <Slider {...settings}>
-                  {heroSlides.map((s) => (
-                    <div key={s.src} className='relative'>
-                      <Image
-                        src={getImgPath(s.src)}
-                        alt={s.caption}
-                        width={640}
-                        height={400}
-                        className='rounded-xl w-full aspect-[16/10] object-cover'
-                      />
-                      <span className='absolute left-3 bottom-3 px-3 py-1 rounded-md bg-darkmode/80 text-white text-sm'>
-                        {s.caption}
-                      </span>
-                    </div>
-                  ))}
-                </Slider>
+              <div className='lg:col-span-6 col-span-1 w-full flex justify-center lg:justify-end'>
+                <div className='relative w-full max-w-[400px]'>
+                  <div className='relative overflow-hidden rounded-3xl bg-gradient-to-b from-primary to-[#1a4fc2] aspect-[10/13]'>
+                    <div className='absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/10' />
+                    <div className='absolute top-24 -left-12 w-32 h-32 rounded-full bg-white/10' />
+                    <Image
+                      src={getImgPath('/images/portfolio/leonel-portrait.webp')}
+                      alt={`Portrait of ${student.name}`}
+                      width={770}
+                      height={1200}
+                      priority
+                      className='absolute inset-x-0 top-8 w-full h-auto'
+                    />
+                  </div>
+                  <div className='absolute -left-4 sm:-left-10 -bottom-5 flex items-center gap-3 rounded-xl bg-white dark:bg-lightdarkblue px-4 py-3 shadow-xl'>
+                    <span className='w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center'>
+                      <Icon icon='solar:square-academic-cap-bold' width={24} height={24} />
+                    </span>
+                    <span className='leading-tight'>
+                      <span className='block text-sm font-semibold text-darkblue dark:text-white'>{student.name}</span>
+                      <span className='block text-xs text-lightgrey dark:text-white/60'>{student.section} · Computer Science</span>
+                    </span>
+                  </div>
+                  <div className='absolute -right-3 sm:-right-6 top-10 flex items-center gap-2 rounded-xl bg-white dark:bg-lightdarkblue px-3 py-2 shadow-xl'>
+                    <Icon icon='solar:cpu-bold' width={20} height={20} className='text-primary' />
+                    <span className='text-xs font-semibold text-darkblue dark:text-white'>CS 412 · Operating Systems</span>
+                  </div>
+                </div>
               </div>
             </div>
             <div className='absolute top-16 -left-10 dark:opacity-10'>
