@@ -13,7 +13,7 @@ export default function LaboratoryActivitiesPage() {
     <main>
       <PageBanner
         title='Laboratory Activities'
-        desc='Hands-on activities with documentation, screenshots and video.'
+        desc='Hands-on work completed in the computer laboratory, documented with photos, a screen recording and my reflections.'
       />
       {labs.map((lab, i) => (
         <section
@@ -21,11 +21,11 @@ export default function LaboratoryActivitiesPage() {
           id={`lab-${lab.number}`}
           className={`scroll-mt-16 ${i % 2 === 1 ? 'bg-secondary dark:bg-darklight' : ''}`}>
           <div className='container'>
-            <div className='grid lg:grid-cols-12 gap-10 items-start'>
-              {/* media */}
-              <div className={`lg:col-span-6 flex flex-col gap-4 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+            <div className='grid lg:grid-cols-2 gap-8 lg:gap-14 items-start'>
+              {/* Media */}
+              <div className={`flex flex-col gap-3 lg:sticky lg:top-28 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
                 {lab.video ? (
-                  <div>
+                  <figure>
                     <video
                       controls
                       preload='metadata'
@@ -33,91 +33,74 @@ export default function LaboratoryActivitiesPage() {
                       className='w-full rounded-xl bg-black aspect-video'>
                       <source src={getImgPath(lab.video.src)} type='video/mp4' />
                     </video>
-                    <p className='text-sm mt-2 flex items-center gap-1.5'>
-                      <Icon icon='solar:videocamera-record-linear' width={18} height={18} className='text-primary' />
+                    <figcaption className='text-sm text-lightgrey dark:text-white/60 mt-2 flex items-center gap-1.5'>
+                      <Icon icon='solar:play-circle-linear' width={18} height={18} className='text-primary' />
                       {lab.video.title}
-                    </p>
-                  </div>
+                    </figcaption>
+                  </figure>
                 ) : (
                   <Image
                     src={getImgPath(lab.cover)}
                     alt={lab.title}
                     width={640}
                     height={400}
-                    className='rounded-xl w-full aspect-[16/10] object-cover'
+                    className='rounded-xl w-full aspect-video object-cover'
                   />
                 )}
-                <div className='grid grid-cols-2 gap-4'>
+                <div className='grid grid-cols-2 gap-3'>
                   {lab.gallery.map((g) => (
                     <Image
                       key={g}
                       src={getImgPath(g)}
-                      alt={`${lab.title} screenshot`}
+                      alt={`${lab.title} documentation`}
                       width={320}
                       height={200}
-                      className='rounded-lg w-full aspect-[16/10] object-cover'
+                      className='rounded-lg w-full aspect-video object-cover'
                     />
                   ))}
                 </div>
               </div>
 
-              {/* details */}
-              <div className='lg:col-span-6 flex flex-col gap-6'>
-                <span className='w-fit px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium'>
-                  Laboratory Activity {lab.number}
-                </span>
-                <h2 className='text-3xl md:text-4xl leading-tight'>{lab.title}</h2>
-                <p className='text-lg'>{lab.summary}</p>
+              {/* Details */}
+              <div className='flex flex-col gap-6'>
+                <div className='flex flex-col gap-3'>
+                  <span className='text-sm font-semibold text-primary'>Laboratory Activity {lab.number}</span>
+                  <h2>{lab.title}</h2>
+                  <p className='text-lg leading-8'>{lab.summary}</p>
+                </div>
 
                 <div>
-                  <h6 className='mb-3'>Objectives</h6>
+                  <h6 className='mb-3'>Key tasks</h6>
                   <ul className='flex flex-col gap-2.5'>
                     {lab.objectives.map((o) => (
                       <li key={o} className='flex gap-3 items-start'>
-                        <Image src={getImgPath('/images/banner/greentick.svg')} alt='' width={20} height={20} className='mt-0.5' />
+                        <Icon icon='solar:check-circle-bold' width={20} height={20} className='text-primary mt-0.5 shrink-0' />
                         <p className='text-darkblue/80 dark:text-white/80'>{o}</p>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className='grid sm:grid-cols-2 gap-5'>
+                <dl className='grid sm:grid-cols-2 gap-5 py-5 border-y border-darkblue/10 dark:border-white/10'>
                   <div>
-                    <h6 className='mb-2'>{lab.members.length > 1 ? 'Group members' : 'Prepared by'}</h6>
-                    <ul className='flex flex-col gap-1'>
-                      {lab.members.map((m) => (
-                        <li key={m}>
-                          <p className='flex items-center gap-2'>
-                            <Icon icon='solar:user-linear' width={16} height={16} className='text-primary' />
-                            {m}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
+                    <dt className='text-sm font-semibold text-darkblue dark:text-white mb-2'>
+                      {lab.members.length > 1 ? 'Group members' : 'Prepared by'}
+                    </dt>
+                    <dd className='text-[15px] text-lightgrey dark:text-white/70 leading-7'>
+                      {lab.members.join(' · ')}
+                    </dd>
                   </div>
                   <div>
-                    <h6 className='mb-2'>Tools used</h6>
-                    <ul className='flex flex-col gap-1'>
-                      {lab.tools.map((t) => (
-                        <li key={t}>
-                          <p className='flex items-center gap-2'>
-                            <Icon icon='solar:settings-linear' width={16} height={16} className='text-primary' />
-                            {t}
-                          </p>
-                        </li>
-                      ))}
-                    </ul>
+                    <dt className='text-sm font-semibold text-darkblue dark:text-white mb-2'>Tools</dt>
+                    <dd className='text-[15px] text-lightgrey dark:text-white/70 leading-7'>
+                      {lab.tools.join(' · ')}
+                    </dd>
                   </div>
-                </div>
+                </dl>
 
-                <div className='p-5 rounded-lg border-l-4 border-primary bg-white dark:bg-lightdarkblue'>
-                  <h6 className='mb-2'>Results</h6>
-                  <p>{lab.conclusion}</p>
-                </div>
+                <Reflection paragraphs={labReflections[lab.number]} collapsible />
 
-                <Reflection paragraphs={labReflections[lab.number]} />
-
-                <DocActions file={lab.file} title={`Laboratory Activity ${lab.number} – ${lab.title}`} />
+                <DocActions file={lab.file} title={`Laboratory Activity ${lab.number}: ${lab.title}`} />
               </div>
             </div>
           </div>

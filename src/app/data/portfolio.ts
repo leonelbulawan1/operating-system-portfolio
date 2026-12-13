@@ -120,7 +120,7 @@ export type Assignment = {
 export const assignments: Assignment[] = [
   {
     title: 'Pre-Test Essay Questions',
-    subtitle: 'How the operating system manages hardware and programs',
+    subtitle: 'How an operating system coordinates hardware, programs and competing requests',
     questions: [
       {
         heading: 'The “Invisible Manager” Concept',
@@ -157,7 +157,6 @@ export type Lab = {
   members: string[]
   objectives: string[]
   tools: string[]
-  conclusion: string
   file: string
   video?: { src: string; poster: string; title: string }
 }
@@ -169,76 +168,63 @@ export const labs: Lab[] = [
     number: 1,
     title: 'BIOS Exploration and Configuration',
     summary:
-      'We entered the BIOS setup of a lab computer, explored the Main, Boot, Security and Advanced menus, changed settings and recorded how each change affected the system.',
+      'Explored the firmware setup of a lab computer — its Main, Boot, Security and Advanced menus — changing key settings and recording how each one affected the system.',
     cover: '/images/portfolio/lab1-bios.webp',
     gallery: ['/images/portfolio/lab1-boot.webp', '/images/portfolio/lab1-windows.webp'],
     members: group,
     objectives: [
-      'Change the system date and time and observe the effect in Windows',
+      'Changed the system date and time and observed the effect in Windows',
       'Set the USB flash drive as the first boot device',
-      'Set a supervisor password in the Security menu',
-      'Change USB and integrated graphics options in the Advanced menu',
+      'Configured a supervisor password in the Security menu',
+      'Adjusted USB and integrated graphics options in the Advanced menu',
     ],
     tools: ['Desktop computer (GIGABYTE BIOS)', 'SanDisk USB flash drive'],
-    conclusion:
-      'The time change showed up in Windows, but the date was corrected by internet time sync (NTP). Moving the USB drive to the top of the boot order made the computer try the USB first, and the supervisor password blocked access to the BIOS without it.',
     file: '/files/Lab-Activity-1-BIOS.pdf',
   },
   {
     number: 2,
     title: 'Creating a Bootable Device Using Rufus',
     summary:
-      'We made a bootable Windows USB drive with Rufus, set the UEFI boot priority, and booted from the USB to perform a mock installation of Windows.',
+      'Prepared a bootable Windows USB drive with Rufus, matched it to the laptop’s GPT/UEFI setup, and verified it by booting into Windows Setup.',
     cover: '/images/portfolio/lab2-rufus.webp',
     gallery: ['/images/portfolio/lab2-rufus.webp', '/images/portfolio/lab2-uefi.webp'],
     members: group,
     objectives: [
-      'Identify the partition scheme used by the computer',
-      'Create a bootable USB drive using Rufus',
-      'Configure the BIOS/UEFI boot options',
-      'Perform a mock installation of the operating system',
+      'Identified the laptop’s partition scheme (GPT)',
+      'Created a bootable Windows USB drive with Rufus',
+      'Configured the UEFI boot priority',
+      'Performed a mock Windows installation from the USB drive',
     ],
     tools: ['Laptop running Windows 11', 'Kingston 32 GB USB flash drive', 'Rufus 3.x', 'Windows 10 ISO image'],
-    conclusion:
-      'Disk Management showed the laptop uses GPT, so we chose GPT and UEFI (non-CSM) in Rufus. Changing the boot order in the UEFI settings let the laptop start from the USB drive, and the Windows Setup screen loading proved the drive was bootable.',
     file: '/files/Lab-Activity-2-Rufus.pdf',
     video: {
       src: '/videos/creating-bootable-device-rufus.mp4',
       poster: '/images/portfolio/rufus-poster.webp',
-      title: 'Video: Creating a bootable device using Rufus',
+      title: 'Screen recording of the full Rufus process',
     },
   },
   {
     number: 3,
     title: 'Installing Multiple Operating Systems Using Oracle VM VirtualBox',
     summary:
-      'We installed Oracle VM VirtualBox and created separate virtual machines for Ubuntu Desktop, Lubuntu and Tiny Core Linux, configuring memory, processors and virtual disks for each.',
+      'Built separate virtual machines for Ubuntu Desktop, Lubuntu and Tiny Core Linux in Oracle VM VirtualBox, sizing memory, processors and storage for each.',
     cover: '/images/portfolio/lab3-ubuntu.webp',
     gallery: ['/images/portfolio/lab3-vbox.webp', '/images/portfolio/lab3-accessibility.webp'],
     members: ['Bulawan, Leonel C.'],
     objectives: [
-      'Install and configure Oracle VM VirtualBox',
-      'Download the ISO files from each OS’s official website',
-      'Create three virtual machines and allocate RAM, CPUs and storage',
-      'Install each OS and document the steps with screenshots',
-      'Record problems, troubleshooting and difficulty of each installation',
+      'Installed and configured Oracle VM VirtualBox',
+      'Downloaded each ISO file from its official website',
+      'Created three virtual machines and allocated RAM, CPUs and storage',
+      'Installed each OS and documented every step',
+      'Recorded issues, fixes and the difficulty of each installation',
     ],
     tools: ['Oracle VM VirtualBox 7.2', 'Ubuntu Desktop ISO', 'Lubuntu ISO', 'Tiny Core Linux ISO'],
-    conclusion:
-      'Choosing the right ISO and allocating memory, processors and disk space carefully matters before any installation. A memory allocation warning on the Ubuntu Desktop VM led us to lower its RAM to fit the host computer.',
     file: '/files/Lab-Activity-3-VirtualBox.pdf',
   },
 ]
 
-export const heroSlides = [
-  { src: '/images/portfolio/lab1-bios.webp', caption: 'Lab 1 — BIOS exploration' },
-  { src: '/images/portfolio/lab2-rufus.webp', caption: 'Lab 2 — Rufus bootable USB' },
-  { src: '/images/portfolio/lab2-uefi.webp', caption: 'Lab 2 — UEFI boot priority' },
-  { src: '/images/portfolio/lab3-ubuntu.webp', caption: 'Lab 3 — Ubuntu in VirtualBox' },
-  { src: '/images/portfolio/lab3-vbox.webp', caption: 'Lab 3 — VM configuration' },
-]
 
-// My reflections (text only, from the CS 412 Final Project).
+// My reflections, from the CS 412 Final Project.
 // Keyed by module / lab number.
 export const moduleReflections: Record<number, string[]> = {
   1: [
@@ -282,3 +268,11 @@ export const labReflections: Record<number, string[]> = {
     "In this laboratory activity, I learned how to use Oracle VM VirtualBox to create virtual machines and prepare different operating systems for installation. At first, I was still getting familiar with the software, but as we followed the steps, I became more comfortable using it. We prepared the ISO files for Ubuntu Desktop, Lubuntu, and Tiny Core Linux. After that, we created separate virtual machines and set the amount of RAM, CPU, and storage needed for each one. I also learned that these settings should be chosen carefully because they affect how well the virtual machines work. During the Ubuntu setup, we encountered a memory warning, so we had to adjust the RAM to avoid problems while running the virtual machine. We also went through the first steps of the Ubuntu installation, including choosing the language, keyboard layout, and creating an account.",
   ],
 }
+
+export const focusAreas = [
+  { icon: 'solar:cpu-bolt-bold-duotone', title: 'OS fundamentals', desc: 'CPU, scheduling and how the OS mediates hardware' },
+  { icon: 'solar:server-square-bold-duotone', title: 'Servers', desc: 'Server roles, hardware and OS selection' },
+  { icon: 'solar:global-bold-duotone', title: 'Network services', desc: 'TCP, UDP, DNS and DHCP' },
+  { icon: 'solar:settings-minimalistic-bold-duotone', title: 'Firmware & boot', desc: 'BIOS/UEFI settings and bootable media' },
+  { icon: 'solar:layers-bold-duotone', title: 'Virtualization', desc: 'VirtualBox, Hyper-V and VM resources' },
+]

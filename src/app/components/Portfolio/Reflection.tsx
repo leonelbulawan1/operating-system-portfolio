@@ -17,7 +17,7 @@ const Reflection = ({ paragraphs, collapsible }: { paragraphs?: string[]; collap
           className='w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:cursor-pointer'>
           <span className='flex items-center gap-2 font-medium text-darkblue dark:text-white'>
             <Icon icon='solar:pen-new-square-linear' width={20} height={20} className='text-primary' />
-            My reflection
+            Reflection
           </span>
           <Icon
             icon='solar:alt-arrow-down-linear'
@@ -29,7 +29,7 @@ const Reflection = ({ paragraphs, collapsible }: { paragraphs?: string[]; collap
       ) : (
         <p className='flex items-center gap-2 px-5 pt-4 font-medium text-darkblue dark:text-white'>
           <Icon icon='solar:pen-new-square-linear' width={20} height={20} className='text-primary' />
-          My reflection
+          Reflection
         </p>
       )}
       {open && (

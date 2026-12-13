@@ -31,18 +31,18 @@ const Header: React.FC = () => {
           : 'bg-transparent shadow-none'
       }`}>
       <div
-        className={`container flex items-center justify-between gap-10 duration-300 ${
+        className={`container flex items-center justify-between gap-4 lg:gap-10 duration-300 ${
           sticky ? 'py-3' : 'py-4'
         }`}>
         <Logo />
-        <nav>
-          <ul className='hidden lg:flex items-center gap-9'>
+        <nav className='hidden lg:block'>
+          <ul className='flex items-center gap-9'>
             {navLinks.map((item) => (
               <HeaderLink key={item.href} item={item} />
             ))}
           </ul>
         </nav>
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center gap-2 shrink-0'>
           <button
             aria-label='Toggle theme'
             onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}

@@ -22,17 +22,17 @@ const DocActions = ({ file, title }: { file: string; title: string }) => {
 
   return (
     <>
-      <div className='flex flex-wrap gap-3'>
+      <div className='grid grid-cols-2 sm:flex gap-3'>
         <button
           onClick={() => setOpen(true)}
-          className='flex items-center gap-2 px-5 py-2.5 font-medium text-white border rounded-lg border-primary bg-primary hover:bg-transparent hover:text-primary hover:cursor-pointer duration-300'>
-          <Icon icon='solar:eye-linear' width={20} height={20} />
+          className='flex items-center justify-center gap-2 px-6 py-2.5 text-[15px] font-medium text-white border rounded-lg border-primary bg-primary hover:bg-transparent hover:text-primary hover:cursor-pointer duration-300'>
+          <Icon icon='solar:document-text-linear' width={20} height={20} />
           View
         </button>
         <a
           href={url}
           download={name}
-          className='flex items-center gap-2 px-5 py-2.5 font-medium text-primary border rounded-lg border-primary hover:bg-primary hover:text-white duration-300'>
+          className='flex items-center justify-center gap-2 px-6 py-2.5 text-[15px] font-medium text-primary border rounded-lg border-primary hover:bg-primary hover:text-white duration-300'>
           <Icon icon='solar:download-minimalistic-linear' width={20} height={20} />
           Download
         </a>
@@ -55,7 +55,7 @@ const DocActions = ({ file, title }: { file: string; title: string }) => {
                   target='_blank'
                   rel='noreferrer'
                   className='text-sm text-primary hover:underline'>
-                  Open in new tab
+                  New tab
                 </a>
                 <button
                   onClick={() => setOpen(false)}

@@ -11,16 +11,16 @@ export default function ProgressAssessmentPage() {
     <main>
       <PageBanner
         title='Progress Assessment'
-        desc='My answers to the progress assessment questions for each module of CS 412 Operating Systems, with my reflection on each.'
+        desc='Written responses for each module, from operating system fundamentals to virtualization, with a reflection on what each lesson taught me.'
       />
       <section>
         <div className='container'>
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-7 items-start'>
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 items-start'>
             {modules.map((m) => (
               <article
                 key={m.number}
                 id={`module-${m.number}`}
-                className='scroll-mt-28 p-7 rounded-xl bg-white dark:bg-lightdarkblue shadow-[0_8px_40px_rgba(47,115,242,0.08)] border border-darkblue/5 dark:border-white/5 flex flex-col gap-5'>
+                className='scroll-mt-28 p-6 md:p-7 rounded-xl bg-white dark:bg-lightdarkblue border border-darkblue/10 dark:border-white/10 flex flex-col gap-5'>
                 <div className='flex items-center gap-4'>
                   <span className='w-14 h-14 shrink-0 rounded-xl bg-primary text-white flex flex-col items-center justify-center leading-none'>
                     <span className='text-[10px] uppercase'>Module</span>
@@ -32,7 +32,7 @@ export default function ProgressAssessmentPage() {
                   </div>
                 </div>
                 <div>
-                  <p className='text-sm font-semibold text-darkblue dark:text-white mb-2'>Questions answered</p>
+                  <p className='text-sm font-semibold text-darkblue dark:text-white mb-3'>Key questions</p>
                   <ul className='flex flex-col gap-2'>
                     {m.questions.map((q) => (
                       <li key={q} className='flex gap-2 items-start'>
