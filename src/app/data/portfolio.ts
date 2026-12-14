@@ -35,7 +35,7 @@ export const modules: Module[] = [
   },
   {
     number: 2,
-    title: 'Server Overview',
+    title: 'Server Roles and Services',
     questions: [
       'File services — advantages and disadvantages',
       'Print services — advantages and disadvantages',
@@ -48,7 +48,7 @@ export const modules: Module[] = [
   },
   {
     number: 3,
-    title: 'System Installation A',
+    title: 'Server Hardware and Installation',
     questions: [
       'Hardware selection: CPU, RAM, storage, network, redundancy, scalability',
       'Operating system selection: Ubuntu Server, CentOS, Debian, Windows Server',
@@ -58,7 +58,7 @@ export const modules: Module[] = [
   },
   {
     number: 4,
-    title: 'Network Protocols and Services A',
+    title: 'TCP and UDP Protocols',
     questions: [
       'TCP as a reliable, connection-oriented protocol',
       'TCP acknowledgment and retransmission',
@@ -69,7 +69,7 @@ export const modules: Module[] = [
   },
   {
     number: 5,
-    title: 'Network Protocols and Services B',
+    title: 'DNS and DHCP Services',
     questions: [
       'How DNS translates domain names into IP addresses',
       'Recursive resolvers, authoritative servers and iterative queries',
@@ -79,7 +79,7 @@ export const modules: Module[] = [
   },
   {
     number: 6,
-    title: 'Virtualization A',
+    title: 'Server Virtualization Concepts',
     questions: [
       'Impact of virtualization on traditional server setups',
       'An implementation plan for enterprise server virtualization',
@@ -88,7 +88,7 @@ export const modules: Module[] = [
   },
   {
     number: 7,
-    title: 'Virtualization B',
+    title: 'Hyper-V and VirtualBox Comparison',
     questions: [
       'Hyper-V compared with VirtualBox',
       'Recommending a virtualization solution as an IT consultant',
