@@ -34,21 +34,6 @@ const ModuleDetail = ({ number }: { number: number }) => {
       <section className='pt-10 md:pt-14'>
         <div className='container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start'>
           <div className='lg:col-span-8 min-w-0 flex flex-col gap-8'>
-            <div>
-              <h5 className='mb-4'>Key questions</h5>
-              <ol className='flex flex-col gap-3'>
-                {m.questions.map((q, n) => (
-                  <li
-                    key={q}
-                    className='flex gap-4 items-start p-4 rounded-xl border border-darkblue/10 dark:border-white/10'>
-                    <span className='shrink-0 w-8 h-8 rounded-full bg-primary/10 text-primary text-sm font-semibold flex items-center justify-center'>
-                      {n + 1}
-                    </span>
-                    <p className='pt-1 text-darkblue/80 dark:text-white/80 leading-6'>{q}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
             <Reflection paragraphs={moduleReflections[m.number]} />
           </div>
 

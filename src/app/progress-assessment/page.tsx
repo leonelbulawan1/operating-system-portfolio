@@ -37,8 +37,8 @@ export default function ProgressAssessmentPage() {
                   <p className='text-sm'>{m.topic}</p>
                 </div>
                 <p className='mt-auto pt-3 border-t border-darkblue/10 dark:border-white/10 text-sm flex items-center gap-1.5'>
-                  <Icon icon='solar:checklist-minimalistic-linear' width={16} height={16} className='text-primary' />
-                  {m.questions.length} key questions · Reflection
+                  <Icon icon='solar:pen-new-square-linear' width={16} height={16} className='text-primary' />
+                  Reflection
                 </p>
               </Link>
             ))}
