@@ -24,7 +24,7 @@ const ModuleDetail = ({ number }: { number: number }) => {
             </span>
             <div className='min-w-0'>
               <h1 className='text-3xl sm:text-4xl lg:text-5xl mb-2'>{m.title}</h1>
-              <p className='text-lg'>{m.topic}</p>
+              {m.topic && <p className='text-lg'>{m.topic}</p>}
             </div>
           </div>
         </div>

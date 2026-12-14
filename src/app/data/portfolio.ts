@@ -14,7 +14,7 @@ export const student = {
 export type Module = {
   number: number
   title: string
-  topic: string
+  topic?: string
   questions: string[]
   file: string
 }
@@ -23,7 +23,6 @@ export const modules: Module[] = [
   {
     number: 1,
     title: 'Evolution & Introduction to Operating Systems',
-    topic: 'History of OS, computer generations, CPU',
     questions: [
       'How operating systems were developed',
       'How the first OS was created',

@@ -34,7 +34,7 @@ export default function ProgressAssessmentPage() {
                 </div>
                 <div>
                   <h5 className='mb-1 group-hover:text-primary duration-300'>{m.title}</h5>
-                  <p className='text-sm'>{m.topic}</p>
+                  {m.topic && <p className='text-sm'>{m.topic}</p>}
                 </div>
                 <p className='mt-auto pt-3 border-t border-darkblue/10 dark:border-white/10 text-sm flex items-center gap-1.5'>
                   <Icon icon='solar:pen-new-square-linear' width={16} height={16} className='text-primary' />
