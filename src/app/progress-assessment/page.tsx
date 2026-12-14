@@ -10,7 +10,7 @@ export default function ProgressAssessmentPage() {
     <main>
       <PageBanner
         title='Progress Assessment'
-        desc='Written responses for each module, from operating system fundamentals to virtualization, with a reflection on what each lesson taught me.'
+        desc='Written assessments for Modules 1 to 7, covering operating system fundamentals, server administration, network services and virtualization. Each module is accompanied by a reflection.'
       />
       <section>
         <div className='container'>

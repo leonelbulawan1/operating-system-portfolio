@@ -22,7 +22,7 @@ export type Module = {
 export const modules: Module[] = [
   {
     number: 1,
-    title: 'Evolution & Introduction to Operating Systems',
+    title: 'Evolution of Operating Systems',
     questions: [
       'How operating systems were developed',
       'How the first OS was created',
@@ -36,7 +36,6 @@ export const modules: Module[] = [
   {
     number: 2,
     title: 'Server Overview',
-    topic: 'Server roles',
     questions: [
       'File services — advantages and disadvantages',
       'Print services — advantages and disadvantages',
@@ -50,7 +49,6 @@ export const modules: Module[] = [
   {
     number: 3,
     title: 'System Installation A',
-    topic: 'Server hardware, OS selection, installation',
     questions: [
       'Hardware selection: CPU, RAM, storage, network, redundancy, scalability',
       'Operating system selection: Ubuntu Server, CentOS, Debian, Windows Server',
@@ -61,7 +59,6 @@ export const modules: Module[] = [
   {
     number: 4,
     title: 'Network Protocols and Services A',
-    topic: 'TCP and UDP',
     questions: [
       'TCP as a reliable, connection-oriented protocol',
       'TCP acknowledgment and retransmission',
@@ -73,7 +70,6 @@ export const modules: Module[] = [
   {
     number: 5,
     title: 'Network Protocols and Services B',
-    topic: 'DNS and DHCP',
     questions: [
       'How DNS translates domain names into IP addresses',
       'Recursive resolvers, authoritative servers and iterative queries',
@@ -84,7 +80,6 @@ export const modules: Module[] = [
   {
     number: 6,
     title: 'Virtualization A',
-    topic: 'Server virtualization',
     questions: [
       'Impact of virtualization on traditional server setups',
       'An implementation plan for enterprise server virtualization',
@@ -94,7 +89,6 @@ export const modules: Module[] = [
   {
     number: 7,
     title: 'Virtualization B',
-    topic: 'Hyper-V and VirtualBox',
     questions: [
       'Hyper-V compared with VirtualBox',
       'Recommending a virtualization solution as an IT consultant',
@@ -232,32 +226,32 @@ export const labs: Lab[] = [
 // Keyed by module / lab number.
 export const moduleReflections: Record<number, string[]> = {
   1: [
-    "Through this progress assessment, I learned how operating systems developed from simple systems to the ones we use today. For example, early computers used vacuum tubes and were large and difficult to operate, while modern computers can run different programs with the help of operating systems. I also learned about the six generations of computers, such as ENIAC in the first generation and IBM PC in the fourth generation. These examples helped me understand how computers have improved over time.",
-    "Furthermore, I learned about the important parts of the CPU, especially the Control Unit (CU) and Arithmetic Logic Unit (ALU). I understood that the CU controls instructions, while the ALU performs calculations and comparisons. For example, when adding two numbers using a calculator, the CU directs the process while the ALU performs the addition. I also learned about the fetch-decode-execute cycle, which explains how the CPU gets, understands, and follows instructions.",
-    "Answering this assessment helped me understand the basic functions of a computer more clearly. Some questions required me to think carefully, especially when explaining how the CPU works. However, by answering each question, I was able to connect the lessons to simple examples. I realized that even the small parts of a computer have important roles in making it work properly.",
+    "This assessment traced the development of operating systems, from early computers that operators controlled directly through machine language and plugboards to the systems in use today. Reviewing the six generations of computers, from vacuum-tube machines such as ENIAC to personal computers such as the IBM PC, showed how each advance in hardware made more capable operating systems possible.",
+    "The discussion of the CPU clarified how its main components share the work: the Control Unit directs the flow of instructions, while the Arithmetic Logic Unit performs calculations and comparisons. Explaining the fetch-decode-execute cycle was the most demanding part of the assessment, but relating each step to a simple example made the process clear. It reinforced that every component, however small, has a defined role in the operation of a computer.",
   ],
   2: [
-    "This progress assessment gave me a clearer idea of how servers support everyday computer tasks. I found it interesting that several users can share one printer through print services and access files through a file server. I also learned how expansion slots allow additional hardware to be installed and how RAM slot colors help guide proper installation. Moreover, the discussion about HDDs helped me understand that an SSD can serve as an alternative storage device. These lessons helped me see how different server features and computer components are useful in real situations.",
+    "This assessment examined six common server roles: file, print, web, remote access, application and email services. Each role centralizes a service so that many users can share it, such as storing files in one location for easier access and backup, or allowing several users to share a single printer over the network to reduce costs.",
+    "Weighing the disadvantages of each role was equally instructive. A centralized service can leave users without access when the server fails, and it requires proper security to prevent unauthorized use. The module's discussion of server hardware, including expansion slots, color-coded RAM slots and SSDs as an alternative to HDDs, also showed that a reliable service depends on well-chosen components. Together, these lessons connected server concepts to practical situations.",
   ],
   3: [
-    "One thing I learned from this assessment is that building a server requires more than just having complete computer parts. I now understand why the CPU, RAM, storage, and network connection must work together to provide good performance. I also learned that choosing between Ubuntu Server, CentOS, Debian, and Windows Server depends on the needs of the organization. For example, some servers need more storage and memory, while others need better security and stability. I realized that these choices can also be difficult because better equipment can be expensive, and not all operating systems support the same applications.",
-    "What I found important in this lesson is the proper process of installing and maintaining a server. Before installation, the hardware and connections must be checked, and the BIOS/UEFI settings must be properly configured. After installing the operating system, drivers, network settings, and security updates must also be prepared. I realized that even after completing all these steps, problems can still happen if the server is not tested and monitored regularly. Although these tasks may require extra time and effort, they are necessary to keep the server working properly. This assessment helped me understand that server management requires careful work and that I still need more hands-on experience to become confident in doing these tasks.",
+    "This assessment showed that building a server involves more than assembling complete hardware. The CPU, RAM, storage and network connection must be balanced to deliver reliable performance, and the choice among Ubuntu Server, CentOS, Debian and Windows Server depends on the organization's needs for storage, security, stability and application support. Cost is also a real constraint, since better equipment is more expensive and not every operating system supports the same software.",
+    "The installation process requires careful preparation: verifying hardware and connections, configuring BIOS/UEFI settings and, after installing the operating system, setting up drivers, network settings and security updates. Even a completed installation needs regular testing and monitoring to prevent problems. This assessment made clear that server management demands attention to detail, and that further hands-on practice will help me carry out these tasks with confidence.",
   ],
   4: [
-    "What I found interesting in this progress assessment is how information travels from one device to another without us noticing the processes behind it. Before answering the assessment, I knew that devices could communicate through networks, but I did not fully understand the role of TCP and UDP. I learned that TCP focuses on delivering complete and properly arranged data, while UDP allows faster communication even without guaranteeing that every packet arrives. This helped me understand why different online activities use different protocols depending on their needs.",
-    "The part that required more attention from me was understanding how TCP confirms a connection and handles missing data. The three-way handshake, which involves SYN, SYN-ACK, and ACK, helped me see how two devices prepare before exchanging information. I also learned that retransmitting lost packets improves reliability but can sometimes cause delays. Through this assessment, I realized that even simple activities like browsing websites, downloading files, playing online games, and making video calls depend on network processes. It made me appreciate how important these protocols are in keeping our everyday digital activities working properly.",
+    "This assessment explained how data travels between devices through the transport layer. TCP ensures complete and correctly ordered delivery, while UDP prioritizes speed without guaranteeing that every packet arrives. Understanding this distinction clarified why different applications rely on different protocols, depending on whether accuracy or speed matters more.",
+    "The mechanisms behind TCP's reliability required the closest study. The three-way handshake of SYN, SYN-ACK and ACK establishes a connection before any data is exchanged, and the retransmission of lost packets improves reliability at the cost of occasional delays. Relating these mechanisms to browsing, file downloads, online gaming and video calls showed how much everyday internet use depends on these protocols.",
   ],
   5: [
-    "After completing this progress assessment, I learned how DNS and DHCP help devices connect and communicate through a network. In the first question, I understood how DNS finds the IP address of a website by asking different DNS servers, such as root servers, TLD servers, and authoritative DNS servers. I also learned that caching helps make website searches faster. Meanwhile, DHCP makes connecting to a network easier because it automatically gives devices their own IP addresses. I also found out that DHCP uses a lease, which allows an IP address to be used by another device when it is no longer needed. These lessons helped me understand the processes that happen whenever we use the internet.",
-    "One challenge I personally experienced was having difficulty explaining the difference between recursive DNS resolvers and authoritative DNS servers. At first, I was confused because both are involved in finding a website's IP address, and I found it difficult to explain their separate roles in my own words. I had to go back to the module, read the discussion again, and take time to understand each function before writing my answer. Through this experience, I realized that I should not rush when answering technical questions because understanding the lesson first makes it easier to explain what I have learned.",
+    "This assessment covered how DNS and DHCP allow devices to connect and communicate on a network. DNS locates a website's IP address by querying root, TLD and authoritative servers, with caching used to speed up repeated lookups. DHCP simplifies network access by assigning IP addresses automatically, and its lease system allows an address to be reassigned once a device no longer needs it.",
+    "The most challenging part was distinguishing the roles of recursive DNS resolvers and authoritative DNS servers, since both take part in resolving a domain name. Revisiting the module and studying each function separately before writing my answer resolved this confusion. The experience reinforced the value of understanding a concept fully before attempting to explain it, particularly for technical topics.",
   ],
   6: [
-    "In this progress assessment, I learned how virtualization works and how it helps companies use their computer systems. I understood that several virtual machines can run on one physical server, which can help save money, power, and space. I also learned about Microsoft Hyper-V and how it is used to create and manage virtual machines. The examples in the lesson helped me understand how this can be used in places like schools and companies.",
-    "The second question was a little difficult for me because I had to explain the steps I would take if I were leading an IT team. I had a hard time deciding how to start and organize my ideas. I thought about checking the servers, choosing the right software, testing the virtual machines, and making backups. After answering the questions, I had a clearer idea of how virtualization works and what needs to be considered when using it.",
+    "This assessment examined how virtualization changes the way organizations use their computing resources. Running several virtual machines on a single physical server reduces costs, power consumption and physical space. The module also introduced Microsoft Hyper-V as a platform for creating and managing virtual machines, with examples of its use in schools and businesses.",
+    "The second question, which called for an implementation plan from the perspective of an IT team leader, was the most demanding. It required deciding where to begin and how to sequence each step: assessing the existing servers, selecting suitable software, testing the virtual machines and establishing backups. Completing this task gave me a clearer view of the planning and considerations involved in adopting virtualization.",
   ],
   7: [
-    "One thing I learned from this assessment is that Hyper-V and VirtualBox have different uses. Before answering the questions, I did not fully understand why someone would choose one over the other. I learned that Hyper-V is more useful for managing company servers, while VirtualBox is easier to use for trying different operating systems. I also understood that the right choice depends on the computer, budget, and needs of the user.",
-    "I found it hard to answer the part where I had to act as an IT consultant for a small business. I needed to think about what the company needed before recommending a program. I considered how much money it could spend, what computers it already had, and what tasks it needed to do. This made me realize that there is no single program that is best for everyone. We need to understand the situation first before making a choice.",
+    "This assessment compared Hyper-V and VirtualBox and showed that each serves a different purpose. Hyper-V is better suited to managing servers in an organizational environment, while VirtualBox is more accessible for testing different operating systems on a personal computer. The appropriate choice depends on the available hardware, the budget and the needs of the user.",
+    "Acting as an IT consultant for a small business was the most challenging part, as it required assessing the company's needs before making a recommendation. Its budget, existing equipment and required tasks all had to be considered. This exercise demonstrated that no single virtualization solution is best for every case, and that a sound recommendation begins with a clear understanding of the situation.",
   ],
 }
 
