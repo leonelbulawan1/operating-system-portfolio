@@ -1,6 +1,5 @@
 'use client'
 import '@/app/utils/icons'
-import Link from 'next/link'
 import { Icon } from '@iconify/react'
 import DocActions from './DocActions'
 import Reflection from './Reflection'
@@ -17,8 +16,6 @@ const mediaFor = (lab: Lab): Media[] => [
 const LabDetail = ({ number }: { number: number }) => {
   const idx = labs.findIndex((l) => l.number === number)
   const lab = labs[idx]
-  const prev = labs[idx - 1]
-  const next = labs[idx + 1]
   const group = lab.members.length > 1
 
   return (
@@ -45,7 +42,7 @@ const LabDetail = ({ number }: { number: number }) => {
       </section>
 
       {/* Body */}
-      <section className='pt-10 md:pt-14'>
+      <section className='pt-10 md:pt-14 pb-12 md:pb-16'>
         <div className='container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start'>
           <div className='lg:col-span-7 min-w-0 lg:sticky lg:top-28'>
             <LabMedia items={mediaFor(lab)} title={lab.title} />
@@ -105,42 +102,6 @@ const LabDetail = ({ number }: { number: number }) => {
 
             <DocActions file={lab.file} title={`Laboratory Activity ${lab.number}: ${lab.title}`} />
           </div>
-        </div>
-
-        {/* Prev / next */}
-        <div className='container mt-12 grid grid-cols-2 gap-4'>
-          {prev ? (
-            <Link
-              href={`/laboratory-activities/lab-${prev.number}/`}
-              className='group p-4 rounded-xl border border-darkblue/10 dark:border-white/10 hover:border-primary duration-300'>
-              <span className='flex items-center gap-1 text-xs text-lightgrey dark:text-white/60'>
-                <Icon icon='solar:alt-arrow-left-linear' width={14} height={14} />
-                Previous
-              </span>
-              <span className='block mt-1 text-sm font-medium text-darkblue dark:text-white group-hover:text-primary'>
-                Lab {prev.number}
-                <span className='hidden sm:inline'>: {prev.short}</span>
-              </span>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next ? (
-            <Link
-              href={`/laboratory-activities/lab-${next.number}/`}
-              className='group p-4 rounded-xl border border-darkblue/10 dark:border-white/10 hover:border-primary duration-300 text-right'>
-              <span className='flex items-center justify-end gap-1 text-xs text-lightgrey dark:text-white/60'>
-                Next
-                <Icon icon='solar:alt-arrow-right-linear' width={14} height={14} />
-              </span>
-              <span className='block mt-1 text-sm font-medium text-darkblue dark:text-white group-hover:text-primary'>
-                Lab {next.number}
-                <span className='hidden sm:inline'>: {next.short}</span>
-              </span>
-            </Link>
-          ) : (
-            <span />
-          )}
         </div>
       </section>
     </main>

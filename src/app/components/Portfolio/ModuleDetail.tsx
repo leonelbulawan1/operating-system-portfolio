@@ -9,8 +9,6 @@ import { modules, moduleReflections } from '@/app/data/portfolio'
 const ModuleDetail = ({ number }: { number: number }) => {
   const idx = modules.findIndex((m) => m.number === number)
   const m = modules[idx]
-  const prev = modules[idx - 1]
-  const next = modules[idx + 1]
 
   return (
     <main>
@@ -31,7 +29,7 @@ const ModuleDetail = ({ number }: { number: number }) => {
       </section>
 
       {/* Body */}
-      <section className='pt-10 md:pt-14'>
+      <section className='pt-10 md:pt-14 pb-12 md:pb-16'>
         <div className='container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start'>
           <div className='lg:col-span-8 min-w-0 flex flex-col gap-8'>
             <Reflection paragraphs={moduleReflections[m.number]} />
@@ -80,42 +78,6 @@ const ModuleDetail = ({ number }: { number: number }) => {
               </ul>
             </nav>
           </aside>
-        </div>
-
-        {/* Prev / next */}
-        <div className='container mt-12 grid grid-cols-2 gap-4'>
-          {prev ? (
-            <Link
-              href={`/progress-assessment/module-${prev.number}/`}
-              className='group p-4 rounded-xl border border-darkblue/10 dark:border-white/10 hover:border-primary duration-300'>
-              <span className='flex items-center gap-1 text-xs text-lightgrey dark:text-white/60'>
-                <Icon icon='solar:alt-arrow-left-linear' width={14} height={14} />
-                Previous
-              </span>
-              <span className='block mt-1 text-sm font-medium text-darkblue dark:text-white group-hover:text-primary'>
-                Module {prev.number}
-                <span className='hidden sm:inline'>: {prev.title}</span>
-              </span>
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next ? (
-            <Link
-              href={`/progress-assessment/module-${next.number}/`}
-              className='group p-4 rounded-xl border border-darkblue/10 dark:border-white/10 hover:border-primary duration-300 text-right'>
-              <span className='flex items-center justify-end gap-1 text-xs text-lightgrey dark:text-white/60'>
-                Next
-                <Icon icon='solar:alt-arrow-right-linear' width={14} height={14} />
-              </span>
-              <span className='block mt-1 text-sm font-medium text-darkblue dark:text-white group-hover:text-primary'>
-                Module {next.number}
-                <span className='hidden sm:inline'>: {next.title}</span>
-              </span>
-            </Link>
-          ) : (
-            <span />
-          )}
         </div>
       </section>
     </main>
