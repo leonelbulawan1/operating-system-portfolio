@@ -17,12 +17,6 @@ const ModuleDetail = ({ number }: { number: number }) => {
       {/* Header */}
       <section className='bg-secondary dark:bg-darklight pt-32 pb-10 md:pt-36 md:pb-12'>
         <div className='container'>
-          <Link
-            href='/progress-assessment/'
-            className='inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline mb-6'>
-            <Icon icon='solar:alt-arrow-left-linear' width={18} height={18} />
-            All modules
-          </Link>
           <div className='flex items-start gap-4 md:gap-5'>
             <span className='shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-xl bg-primary text-white flex flex-col items-center justify-center leading-none'>
               <span className='text-[10px] uppercase'>Module</span>
