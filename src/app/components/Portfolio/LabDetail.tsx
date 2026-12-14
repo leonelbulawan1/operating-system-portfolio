@@ -26,12 +26,6 @@ const LabDetail = ({ number }: { number: number }) => {
       {/* Header */}
       <section className='bg-secondary dark:bg-darklight pt-32 pb-10 md:pt-36 md:pb-12'>
         <div className='container'>
-          <Link
-            href='/laboratory-activities/'
-            className='inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline mb-6'>
-            <Icon icon='solar:alt-arrow-left-linear' width={18} height={18} />
-            All laboratory activities
-          </Link>
           <div className='flex flex-wrap items-center gap-2 mb-4'>
             <span className='px-3 py-1 rounded-full bg-primary text-white text-xs font-semibold'>
               Laboratory Activity {lab.number}
