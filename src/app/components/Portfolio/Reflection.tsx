@@ -35,7 +35,7 @@ const Reflection = ({ paragraphs, collapsible }: { paragraphs?: string[]; collap
       {open && (
         <div className={`flex flex-col gap-3 ${collapsible ? 'px-4 pb-4' : 'px-5 pb-5 pt-2'}`}>
           {paragraphs.map((t, i) => (
-            <p key={i} className='text-[15px] leading-7 text-darkblue/80 dark:text-white/80'>
+            <p key={i} className='text-[15px] leading-7 text-justify text-darkblue/80 dark:text-white/80'>
               {t}
             </p>
           ))}
