@@ -11,9 +11,20 @@ export const student = {
 }
 
 
+export type ModuleArea = { id: string; title: string; desc: string; icon: string }
+
+// Groups used to organise the Progress Assessment page.
+export const moduleAreas: ModuleArea[] = [
+  { id: 'foundations', title: 'Foundations', desc: 'Operating system history and CPU architecture', icon: 'solar:cpu-bolt-bold-duotone' },
+  { id: 'servers', title: 'Server Administration', desc: 'Server roles, hardware selection and installation', icon: 'solar:server-square-bold-duotone' },
+  { id: 'network', title: 'Network Services', desc: 'Transport protocols and core network services', icon: 'solar:global-bold-duotone' },
+  { id: 'virtualization', title: 'Virtualization', desc: 'Virtualization concepts and hypervisor platforms', icon: 'solar:layers-bold-duotone' },
+]
+
 export type Module = {
   number: number
   title: string
+  area: string
   topic?: string
   questions: string[]
   file: string
@@ -23,6 +34,7 @@ export const modules: Module[] = [
   {
     number: 1,
     title: 'Evolution of Operating Systems',
+    area: 'foundations',
     questions: [
       'How operating systems were developed',
       'How the first OS was created',
@@ -36,6 +48,7 @@ export const modules: Module[] = [
   {
     number: 2,
     title: 'Server Roles and Services',
+    area: 'servers',
     questions: [
       'File services — advantages and disadvantages',
       'Print services — advantages and disadvantages',
@@ -49,6 +62,7 @@ export const modules: Module[] = [
   {
     number: 3,
     title: 'Server Hardware and Installation',
+    area: 'servers',
     questions: [
       'Hardware selection: CPU, RAM, storage, network, redundancy, scalability',
       'Operating system selection: Ubuntu Server, CentOS, Debian, Windows Server',
@@ -59,6 +73,7 @@ export const modules: Module[] = [
   {
     number: 4,
     title: 'TCP and UDP Protocols',
+    area: 'network',
     questions: [
       'TCP as a reliable, connection-oriented protocol',
       'TCP acknowledgment and retransmission',
@@ -70,6 +85,7 @@ export const modules: Module[] = [
   {
     number: 5,
     title: 'DNS and DHCP Services',
+    area: 'network',
     questions: [
       'How DNS translates domain names into IP addresses',
       'Recursive resolvers, authoritative servers and iterative queries',
@@ -80,6 +96,7 @@ export const modules: Module[] = [
   {
     number: 6,
     title: 'Server Virtualization Concepts',
+    area: 'virtualization',
     questions: [
       'Impact of virtualization on traditional server setups',
       'An implementation plan for enterprise server virtualization',
@@ -89,6 +106,7 @@ export const modules: Module[] = [
   {
     number: 7,
     title: 'Hyper-V and VirtualBox Comparison',
+    area: 'virtualization',
     questions: [
       'Hyper-V compared with VirtualBox',
       'Recommending a virtualization solution as an IT consultant',
